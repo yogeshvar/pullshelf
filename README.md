@@ -38,13 +38,13 @@ Requires an Apple Silicon Mac running macOS 13 (Ventura) or later. The cask decl
 ### Homebrew
 
 ```sh
-brew install --cask yogeshvar/pullshelf/pullshelf
+brew install --cask yogeshvar/tap/pullshelf
 ```
 
 This is the same as:
 
 ```sh
-brew tap yogeshvar/pullshelf
+brew tap yogeshvar/tap
 brew install --cask pullshelf
 ```
 

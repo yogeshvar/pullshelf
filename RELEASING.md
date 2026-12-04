@@ -3,7 +3,7 @@
 Pullshelf ships as an Apple-Silicon `.zip` on GitHub Releases, installed through a Homebrew tap.
 
 - App repo: `yogeshvar/pullshelf`
-- Tap repo: `yogeshvar/homebrew-pullshelf` (the cask lives at `Casks/pullshelf.rb`; the copy in `homebrew/Casks/pullshelf.rb` here is the template)
+- Tap repo: `yogeshvar/homebrew-tap` (the cask lives at `Casks/pullshelf.rb`; the copy in `homebrew/Casks/pullshelf.rb` here is the template)
 
 ## Cut a release
 
@@ -35,12 +35,12 @@ Pullshelf ships as an Apple-Silicon `.zip` on GitHub Releases, installed through
 7. Test the install from the tap, then push the tap:
 
    ```sh
-   brew style --cask yogeshvar/pullshelf/pullshelf
-   brew install --cask yogeshvar/pullshelf/pullshelf
+   brew style --cask yogeshvar/tap/pullshelf
+   brew install --cask yogeshvar/tap/pullshelf
    brew uninstall --cask --zap pullshelf
    ```
 
-Users install with `brew install --cask yogeshvar/pullshelf/pullshelf`.
+Users install with `brew install --cask yogeshvar/tap/pullshelf`.
 
 ## Signing and notarization
 

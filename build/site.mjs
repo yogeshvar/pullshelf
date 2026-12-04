@@ -9,7 +9,7 @@ const docs = resolve(dirname(fileURLToPath(import.meta.url)), '../docs')
 const SITE = 'https://pullshelf.vercel.app'
 const REPO = 'https://github.com/yogeshvar/pullshelf'
 const ZIP = `${REPO}/releases/download/v0.1.1/Pullshelf-0.1.1-arm64.zip`
-const BREW = 'brew install --cask yogeshvar/pullshelf/pullshelf'
+const BREW = 'brew install --cask yogeshvar/tap/pullshelf'
 
 const NAV = [['features.html', 'Features'], ['download.html', 'Download'], ['support.html', 'Support'], ['changelog.html', 'Changelog']]
 

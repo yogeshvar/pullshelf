@@ -5,7 +5,7 @@ Drafts only. Nothing here has been posted. Every claim below is true today; keep
 Links to use:
 - Site: https://pullshelf.vercel.app (swap everywhere if you attach a custom domain)
 - Repo: https://github.com/yogeshvar/pullshelf
-- Install: `brew install --cask yogeshvar/pullshelf/pullshelf`
+- Install: `brew install --cask yogeshvar/tap/pullshelf`
 - Demo video (scripted, not a screen recording): `docs/assets/pullshelf-demo.mp4`, GIF: `docs/assets/pullshelf-demo.gif`
 - Screenshots: `docs/assets/pullshelf-dark.png`, `docs/assets/pullshelf-light.png`
 
@@ -37,7 +37,7 @@ Links to use:
 >
 > It is MIT licensed. Built with Electron, a small Swift helper for the gesture, and a lot of tests (100% coverage of the TypeScript, plus a script that drives the real app).
 >
-> Honest limits: Apple Silicon only, macOS 13+, not notarized yet (first launch needs System Settings > Privacy & Security > Open Anyway), no auto-update yet. `brew install --cask yogeshvar/pullshelf/pullshelf` or the zip from GitHub.
+> Honest limits: Apple Silicon only, macOS 13+, not notarized yet (first launch needs System Settings > Privacy & Security > Open Anyway), no auto-update yet. `brew install --cask yogeshvar/tap/pullshelf` or the zip from GitHub.
 >
 > Repo: https://github.com/yogeshvar/pullshelf  Site: https://pullshelf.vercel.app
 >
@@ -72,7 +72,7 @@ Do not post the same text in many subreddits on the same day.
 2. The terminal is a real PTY. I run Claude Code in it. Send a clip or note straight into it.
 3. No account, no telemetry, no network calls from the app. MIT.
 4. Honest limits: Apple Silicon, macOS 13+, not notarized yet.
-5. `brew install --cask yogeshvar/pullshelf/pullshelf` or https://pullshelf.vercel.app
+5. `brew install --cask yogeshvar/tap/pullshelf` or https://pullshelf.vercel.app
 
 ## LinkedIn
 

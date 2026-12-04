@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 cask "pullshelf" do
   version "0.1.1"
   sha256 "af88f09267b50f957ef73fa19bda7f5a74d1de4226b20606c5158739634045f8"
@@ -18,9 +20,9 @@ cask "pullshelf" do
   app "Pullshelf.app"
 
   zap trash: [
-    "~/Library/Application Support/Pullshelf",
-    "~/Library/Application Support/Perch",
     "~/Library/Application Support/Ledge",
+    "~/Library/Application Support/Perch",
+    "~/Library/Application Support/Pullshelf",
     "~/Library/Preferences/io.github.yogeshvar.pullshelf.plist",
   ]
 
