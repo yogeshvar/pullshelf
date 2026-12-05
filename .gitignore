@@ -12,3 +12,4 @@ release
 .env
 .env.*
 .vercel
+.claude/settings.local.json
