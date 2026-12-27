@@ -6,7 +6,7 @@
 //     PULLSHELF_NOTARY_PROFILE                         a keychain profile from `xcrun notarytool store-credentials`
 //     APPLE_ID + APPLE_APP_SPECIFIC_PASSWORD + APPLE_TEAM_ID
 const { execFileSync } = require('node:child_process')
-const { chmodSync, existsSync, rmSync } = require('node:fs')
+const { chmodSync, copyFileSync, existsSync, rmSync } = require('node:fs')
 const { join } = require('node:path')
 
 const run = (command, args) => execFileSync(command, args, { stdio: 'inherit' })
@@ -37,8 +37,17 @@ exports.default = async function afterPack(context) {
   const prebuilt = join(app, 'Contents/Resources/app.asar.unpacked/node_modules/node-pty/prebuilds/darwin-arm64/spawn-helper')
   if (existsSync(prebuilt)) chmodSync(prebuilt, 0o755)
 
+  const text = join(app, 'Contents/Resources/ShelfText')
+  const blood = process.env.PULLSHELF_BLOOD === '1'
+  if (blood) {
+    copyFileSync(join(__dirname, '../native/bin/ShelfText'), text)
+    chmodSync(text, 0o755)
+    run('lipo', ['-verify_arch', 'arm64', text])
+  }
+
   const identity = process.env.PULLSHELF_SIGN_IDENTITY
   if (!identity) {
+    if (blood) run('codesign', ['--force', '--sign', '-', text])
     run('codesign', ['--force', '--sign', '-', helper])
     run('codesign', ['--force', '--deep', '--sign', '-', app])
     run('codesign', ['--verify', '--deep', '--strict', '--verbose=2', app])
@@ -55,6 +64,7 @@ exports.default = async function afterPack(context) {
     ])
   // Inside-out: loose native code first, then the helper, nested helper apps and frameworks, then the bundle.
   for (const file of find(join(app, 'Contents/Resources/app.asar.unpacked'), ['-type', 'f', '(', '-name', '*.node', '-o', '-name', '*.dylib', '-o', '-name', 'spawn-helper', ')'])) sign(file)
+  if (blood) sign(text)
   sign(helper)
   const frameworks = join(app, 'Contents/Frameworks')
   for (const bundle of find(frameworks, ['-name', '*.framework', '-maxdepth', '1'])) sign(bundle)

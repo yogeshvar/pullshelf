@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 // Electron 44's own minimum (LSMinimumSystemVersion in its Info.plist and LC_BUILD_VERSION minos are both 13.0).
 const MIN_MACOS = '13.0'
+const blood = process.env.PULLSHELF_BLOOD === '1'
+const output = blood ? 'release/blood' : 'release'
 const dirOnly = process.argv.includes('--dir')
 const { version } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
 
@@ -39,12 +41,12 @@ run(
   `Compiling GestureHelper (arm64, macOS ${MIN_MACOS}+)`
 )
 if (!existsSync(resolve(root, 'native/bin/GestureHelper'))) fail('native/bin/GestureHelper was not produced')
-run('npx', ['electron-builder', '--mac', ...(dirOnly ? ['--dir'] : ['zip']), '--arm64'], dirOnly ? 'Packaging Pullshelf.app' : 'Packaging Pullshelf zip')
+run('npx', ['electron-builder', '--mac', ...(blood ? ['--config.directories.output=release/blood'] : []), ...(dirOnly ? ['--dir'] : ['zip']), '--arm64'], dirOnly ? 'Packaging Pullshelf.app' : 'Packaging Pullshelf zip')
 
 if (dirOnly) {
-  console.log(`\nApp: ${resolve(root, 'release/mac-arm64/Pullshelf.app')}`)
+  console.log(`\nApp: ${resolve(root, output, 'mac-arm64/Pullshelf.app')}`)
 } else {
-  const zip = resolve(root, `release/Pullshelf-${version}-arm64.zip`)
+  const zip = resolve(root, output, `Pullshelf-${version}-arm64.zip`)
   if (!existsSync(zip)) fail(`expected artifact not found: ${zip}`)
   const sha = spawnSync('shasum', ['-a', '256', zip], { encoding: 'utf8' }).stdout.split(' ')[0]
   console.log(`\nZip:    ${zip}\nSize:   ${statSync(zip).size} bytes\nSHA256: ${sha}`)

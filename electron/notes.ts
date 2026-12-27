@@ -1,3 +1,4 @@
+import { titleFromBody } from './shelfText'
 import { randomUUID } from 'node:crypto'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -117,15 +118,6 @@ function writeMarkdown(note: Note): void {
   } catch (error) {
     console.error('[pullshelf] could not write the markdown copy of a note:', (error as Error).message)
   }
-}
-
-function titleFromBody(body: string): string {
-  const line = body
-    .split('\n')
-    .map((item) => item.trim())
-    .find(Boolean)
-  if (!line) return 'New note'
-  return line.replace(/^#+\s*/, '').slice(0, 80) || 'New note'
 }
 
 function toNote(row: NoteRow): Note {

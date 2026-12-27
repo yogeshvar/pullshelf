@@ -5,6 +5,11 @@ import { cspPlugin } from './src/shared/csp'
 
 export default defineConfig({
   main: {
+    resolve: {
+      alias: process.env.PULLSHELF_BLOOD === '1'
+        ? [{ find: /^\.\/shelfText$/, replacement: resolve('blood/text.ts') }]
+        : []
+    },
     build: {
       lib: {
         entry: resolve('electron/main.ts'),

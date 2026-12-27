@@ -9,8 +9,9 @@
     "esModuleInterop": true,
     "isolatedModules": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["node"],
     "outDir": "dist-types/node"
   },
-  "include": ["electron/**/*.ts", "src/shared/**/*.ts", "electron.vite.config.ts"]
+  "include": ["blood/*.ts", "electron/**/*.ts", "src/shared/**/*.ts", "electron.vite.config.ts"]
 }

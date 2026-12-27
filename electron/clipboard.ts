@@ -1,3 +1,4 @@
+import { previewOf } from './shelfText'
 import { createHash, randomUUID } from 'node:crypto'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -291,10 +292,6 @@ function thumbFor(row: ClipRow): string | null {
   const thumb = image.resize({ width: 480, quality: 'good' }).toDataURL()
   thumbs.set(row.id, thumb)
   return thumb
-}
-
-function previewOf(text: string): string {
-  return text.replace(/\s+/g, ' ').trim().slice(0, 180)
 }
 
 // A hash of every byte: two screenshots of the same size must not look alike.

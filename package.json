@@ -7,6 +7,10 @@
   "license": "MIT",
   "main": "./out/main/main.js",
   "scripts": {
+    "compile:blood": "mkdir -p native/bin && cd blood && blood build main --release -o ../native/bin/ShelfText",
+    "test:blood": "npm run compile:blood && (cd blood && blood test) && node blood/compare.mjs",
+    "build:blood": "npm run compile:blood && PULLSHELF_BLOOD=1 npm run build",
+    "package:blood": "npm run test:blood && PULLSHELF_BLOOD=1 node build/package.mjs",
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "start": "electron-vite preview",

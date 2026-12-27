@@ -1,0 +1,84 @@
+// Match JavaScript's whitespace rules, including non-breaking spaces and BOM.
+priv fn space(c: u32) -> bool {
+    (c >= 9 && c <= 13) || c == 32 || c == 160 || c == 5760 ||
+    (c >= 8192 && c <= 8202) || c == 8232 || c == 8233 ||
+    c == 8239 || c == 8287 || c == 12288 || c == 65279
+}
+
+// Blood slices UTF-8 by byte offset. Each loop reads one Unicode character.
+priv fn byte_width(c: u32) -> u64 {
+    if c < 128 { return 1 }
+    if c < 2048 { return 2 }
+    if c < 65536 { return 3 }
+    4
+}
+
+// Keep the first nonblank line, removing its Markdown heading prefix.
+priv fn title(text: str) -> str {
+    let offset: u64 = 0
+    let start: u64 = 0
+    let end: u64 = 0
+    let heading = false
+    let prefix_done = false
+    for c in text.chars() {
+        let pos = offset
+        offset += byte_width(c)
+        if c == 10 && (heading || end > 0) { break }
+        if space(c) {
+            if heading { prefix_done = true }
+            continue
+        }
+        if end == 0 && !prefix_done && c == 35 {
+            heading = true
+            continue
+        }
+        if end == 0 { start = pos }
+        end = offset
+    }
+    if end == 0 { return "New note" }
+    // 80 UTF-16 units fit in 320 bytes. JS applies the exact limit.
+    let limit = text.floor_char_boundary(std.num.min(end, start + 320))
+    text[start..limit].clone()
+}
+
+// Delay each space until another word arrives, dropping trailing whitespace.
+priv fn preview(text: str) -> str {
+    let out = ""
+    let offset: u64 = 0
+    let gap = false
+    for c in text.chars() {
+        let start = offset
+        offset += byte_width(c)
+        if space(c) {
+            gap = out.len() > 0
+            continue
+        }
+        if gap { out.push(" ") }
+        gap = false
+        out.push(text[start..offset])
+        if out.len() >= 720 { break }
+    }
+    out
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        // Node passes a byte count so we can finish without waiting for EOF.
+        let size = if args.len() > 1 { std.num.parse_u64(args[1]) ?? std.u64.MAX } else { std.u64.MAX }
+        let bytes = std.bytes.Bytes.new()
+        while bytes.len() < size {
+            if std.sys.Stdio.read_in(mut bytes)? == 0 { break }
+        }
+        let text = bytes.to_str()?
+        let result = if args.len() > 0 && args[0] == "title" { title(text) } else { preview(text) }
+        std.sys.Stdio.write_out(result)?
+        // The adapter checks this terminator to reject truncated output.
+        if args.len() > 1 { std.sys.Stdio.write_out("\n")? }
+    }
+}
+
+test "heading" { assert title("\n ## Hello\nworld") == "Hello" }
+test "empty heading" { assert title("###  \nworld") == "New note" }
+test "internal spaces" { assert title("# #  two ") == "#  two" }
+test "preview collapses whitespace" { assert preview("  Hello\n world ") == "Hello world" }
