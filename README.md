@@ -145,6 +145,49 @@ There are no accounts and no analytics. Pullshelf itself makes no network reques
 
 ## Development
 
+### Try the Blood experiment on an Apple Silicon Mac
+
+Blood generates automatic note titles and clipboard previews. The [code walkthrough](blood/README.md) follows a note from Electron into Blood and back.
+
+Use an arm64 terminal with Node 26, Blood 0.0.24 and the Xcode command line tools. For a fresh checkout, run
+
+```sh
+git clone --branch experiment/blood https://github.com/yogeshvar/pullshelf.git
+cd pullshelf
+```
+
+If you already have the repository, run these commands inside it instead.
+
+```sh
+git fetch origin
+git switch experiment/blood
+git pull --ff-only
+```
+
+For offline transfer, copy `pullshelf-blood.bundle` to the Mac and run `git clone -b experiment/blood pullshelf-blood.bundle pullshelf`, then `cd pullshelf`. The bundle includes the source and Git history. Installing dependencies may still require internet access.
+
+Build the test app and benchmark both formatters from the repository root.
+
+```sh
+npm ci
+npm run package:blood -- --dir
+node blood/compare.mjs --bench
+```
+
+Packaging runs the Blood tests and compares the helper with TypeScript. The benchmark reports median and p95 latency per call, including helper startup.
+
+Quit Pullshelf, then launch the test app with a temporary profile.
+
+```sh
+release/blood/mac-arm64/Pullshelf.app/Contents/MacOS/Pullshelf --user-data-dir="$(mktemp -d)"
+```
+
+Type `## Shopping list` in a new note. Expect the title `Shopping list`. Copy two lines of text and check that the clipboard preview joins them with a space. Check the terminal for `ShelfText` warnings, which indicate a fallback to TypeScript.
+
+Run `npm run package:blood` for a zip in `release/blood/`. The standard build uses TypeScript and writes to `release/`.
+
+### Standard build
+
 You need macOS on Apple Silicon, Node.js, and the Xcode command line tools (`xcode-select --install`), because the gesture helper is Swift.
 
 ```sh
